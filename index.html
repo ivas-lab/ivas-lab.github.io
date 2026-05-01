@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">My Life</div>
+  <ul class="nav-links">
+    <li><a onclick="showSection('experience')" id="nav-experience">Profession</a></li>
+    <li><a onclick="showSection('education')" id="nav-education">Education</a></li>
+    <li><a onclick="showSection('private')" id="nav-private">Private</a></li>
+    <li><a onclick="showSection('languages')" id="nav-languages">Languages</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="photo-placeholder">
+        <div class="corner-tl"></div>
+        <div class="corner-br"></div>
+        <div class="photo-circle">
+          <svg class="photo-icon" width="68" height="68" viewBox="0 0 72 72" fill="none">
+            <circle cx="36" cy="26" r="14" stroke="#5A5248" stroke-width="2"/>
+            <path d="M8 62c0-15.464 12.536-28 28-28s28 12.536 28 28" stroke="#5A5248" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="photo-label">Your photo here</p>
+      </div>
+
+      <div class="interests-bar">
+        <p class="interests-bar-label">My interests</p>
+        <div class="interests-grid">
+          <div class="interest-pill"><span class="emoji">🍳</span><span class="label">Cooking</span></div>
+          <div class="interest-pill"><span class="emoji">🤖</span><span class="label">AI</span></div>
+          <div class="interest-pill"><span class="emoji">✈️</span><span class="label">Travelling</span></div>
+          <div class="interest-pill"><span class="emoji">📚</span><span class="label">Reading</span></div>
+          <div class="interest-pill"><span class="emoji">🛋️</span><span class="label">Interior design</span></div>
+          <div class="interest-pill"><span class="emoji">🪡</span><span class="label">Sewing</span></div>
+          <div class="interest-pill"><span class="emoji">🧵</span><span class="label">Stitching</span></div>
+          <div class="interest-pill"><span class="emoji">🌿</span><span class="label">Nature</span></div>
+          <div class="interest-pill"><span class="emoji">📷</span><span class="label">Photography</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-text-col">
+      <p class="eyebrow">Welcome</p>
+      <h1 class="hero-title">Welcome to<br>my <em>life.</em></h1>
+      <p class="hero-subtitle">Here you can see some facts about me — my journey, passions, and the things that make me who I am.</p>
+      <button class="btn-primary" onclick="showSection('experience')">Explore my story</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFESSION -->
+<div id="experience" class="section">
+  <p class="section-eyebrow">Career</p>
+  <h2 class="section-title">Profession</h2>
+  <div class="card-grid">
+    <div class="card"><p class="card-date">2022 – Present</p><p class="card-title">Your current role</p><p class="card-sub">Company name · Your responsibilities and achievements go here.</p></div>
+    <div class="card"><p class="card-date">2019 – 2022</p><p class="card-title">Previous role</p><p class="card-sub">Company name · Description of your work and key contributions.</p></div>
+    <div class="card"><p class="card-date">2016 – 2019</p><p class="card-title">Earlier role</p><p class="card-sub">Company name · What you did and learned during this time.</p></div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div id="education" class="section">
+  <p class="section-eyebrow">Academic background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="card-grid">
+    <div class="card"><p class="card-date">2012 – 2016</p><p class="card-title">Your degree</p><p class="card-sub">University name · Field of study and any notable achievements.</p></div>
+    <div class="card"><p class="card-date">2008 – 2012</p><p class="card-title">Secondary school</p><p class="card-sub">School name · Specialisation or focus area.</p></div>
+  </div>
+</div>
+
+<!-- PRIVATE -->
+<div id="private" class="section">
+  <p class="section-eyebrow">Beyond work</p>
+  <h2 class="section-title">Private</h2>
+  <div class="card-grid">
+    <div class="card"><p class="card-title">Family & friends</p><p class="card-sub">A few sentences about what matters most to you outside of work.</p></div>
+    <div class="card"><p class="card-title">Hobbies & passions</p><p class="card-sub">Cooking, interior design, sewing — the things you love in your free time.</p></div>
+    <div class="card"><p class="card-title">Where I live</p><p class="card-sub">Based in Zürich. Describe your lifestyle and what you enjoy about where you are.</p></div>
+  </div>
+</div>
+
+<!-- LANGUAGES -->
+<div id="languages" class="section">
+  <p class="section-eyebrow">Communication</p>
+  <h2 class="section-title">Languages</h2>
+  <div class="card-grid">
+    <div class="card"><p class="card-date">Native</p><p class="card-title">Your native language</p><p class="card-sub">Mother tongue — full professional and personal fluency.</p></div>
+    <div class="card"><p class="card-date">Fluent</p><p class="card-title">English</p><p class="card-sub">Professional working proficiency — written and spoken.</p></div>
+    <div class="card"><p class="card-date">Intermediate</p><p class="card-title">Another language</p><p class="card-sub">Conversational level, currently improving.</p></div>
+  </div>
+</div>
+
+<script>
+  function showSection(id) {
+    document.getElementById('home').style.display = 'none';
+    ['experience','education','private','languages'].forEach(s => {
+      document.getElementById(s).classList.remove('active');
+      document.getElementById('nav-' + s).classList.remove('active-link');
+    });
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active-link');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
